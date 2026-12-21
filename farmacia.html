@@ -32,7 +32,7 @@ const QS=[
  {k:"atendimento",q:"Como é o atendimento de pedidos pelo WhatsApp hoje?",type:"choice",opts:["Tudo manual","Organizado, mas dá para melhorar","Já temos automação"]},
  {k:"cidade",q:"Qual é a cidade da farmácia?",type:"text",ph:"Ex.: Santos/SP",ac:"off"},
  {k:"disposicao",q:"Se fizer sentido para a sua farmácia, você estaria disposto a investir numa estrutura de anúncios + atendimento automático no WhatsApp?",type:"choice",opts:["Sim, estou disposto a investir","Não, no momento não consigo investir"]},
- {k:"horario",q:"Qual horário fica melhor para uma conversa de 15 minutos?",type:"choice",opts:["Hoje ainda","Amanhã de manhã","Amanhã à tarde"]}
+ {k:"horario",q:"Qual período fica melhor para a nossa conversa?",type:"choice",opts:["Hoje ainda","Amanhã de manhã","Amanhã à tarde"]}
 ];
 const cfg=window.NOSSO_FORMS_CONFIG||{},params=new URLSearchParams(location.search);
 const utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>utm[k]=params.get(k)||"");
@@ -70,7 +70,7 @@ function render(){
     if(finalKind==="generica"){
       app.innerHTML="<h1>Obrigado pelo interesse!</h1><p>Vamos analisar suas respostas e, se fizer sentido, entraremos em contato.</p>";
     }else{
-      app.innerHTML="<h1>Recebido. Obrigado!</h1><p>Vou te chamar no WhatsApp para combinarmos o próximo passo.</p>";
+      app.innerHTML="<h1>98% concluído...</h1><p>Agora escolha o melhor dia e horário na minha agenda:</p><a class=next style=\"display:block;text-align:center;text-decoration:none\" href=\"https://calendar.app.google/A2y3Y391rgsosfXR6\" target=_blank rel=noopener>AGENDAR MINHA CONVERSA →</a><p style=\"font-size:15px;color:#666\">Você recebe o convite no e-mail informado.</p>";
     }
     return;
   }
