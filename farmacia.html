@@ -31,8 +31,7 @@ const QS=[
  {k:"anuncia",q:"Vocês já anunciam para receber pedidos?",type:"choice",opts:["Sim, eu mesmo faço","Sim, com agência ou gestor","Nunca anunciei"]},
  {k:"atendimento",q:"Como é o atendimento de pedidos pelo WhatsApp hoje?",type:"choice",opts:["Tudo manual","Organizado, mas dá para melhorar","Já temos automação"]},
  {k:"cidade",q:"Qual é a cidade da farmácia?",type:"text",ph:"Ex.: Santos/SP",ac:"off"},
- {k:"disposicao",q:"Se fizer sentido para a sua farmácia, você estaria disposto a investir numa estrutura de anúncios + atendimento automático no WhatsApp?",type:"choice",opts:["Sim, estou disposto a investir","Não, no momento não consigo investir"]},
- {k:"horario",q:"Qual período fica melhor para a nossa conversa?",type:"choice",opts:["Hoje ainda","Amanhã de manhã","Amanhã à tarde"]}
+ {k:"disposicao",q:"Se fizer sentido para a sua farmácia, você estaria disposto a investir numa estrutura de anúncios + atendimento automático no WhatsApp?",type:"choice",opts:["Sim, estou disposto a investir","Não, no momento não consigo investir"]}
 ];
 const cfg=window.NOSSO_FORMS_CONFIG||{},params=new URLSearchParams(location.search);
 const utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>utm[k]=params.get(k)||"");
@@ -92,7 +91,7 @@ window.go=n=>{step=n;render();};
 window.pick=(k,v)=>{
   ans[k]=v;
   if(k==="disposicao"&&v.indexOf("Não")===0){finish("generica");return;}
-  if(k==="horario"){finish("recebido");return;}
+  if(k==="disposicao"){finish("recebido");return;}
   step++;render();
 };
 window.next=()=>{
