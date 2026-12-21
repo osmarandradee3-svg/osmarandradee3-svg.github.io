@@ -1,11 +1,11 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Farmácia: atendimento organizado</title><meta name="description" content="Em menos de um minuto eu entendo como a sua farmácia atende hoje.">
+<title>Tráfego pago para farmácias e drogarias</title><meta name="description" content="Em menos de um minuto eu entendo como a sua farmácia atende hoje.">
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111}.bar{height:10px;background:#e10600}
 main{max-width:720px;margin:0 auto;padding:34px 22px 60px}.prog{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:22px 0 34px}.prog i{display:block;height:100%;background:#e10600;width:0;transition:width .3s}
 .tag{font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e10600;font-size:13px}h1{font-size:clamp(34px,7.5vw,58px);line-height:1.02;letter-spacing:-1.5px;margin:14px 0}
 p{font-size:19px;line-height:1.45;color:#333}.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #111;border-radius:14px;padding:18px;font-size:19px;font-weight:700;margin:12px 0;cursor:pointer}.opt:hover,.opt.sel{background:#111;color:#fff}
 input{width:100%;font-size:22px;padding:18px;border:2px solid #111;border-radius:14px;margin:12px 0}.next{background:#e10600;color:#fff;border:0;border-radius:14px;padding:18px 28px;font-size:19px;font-weight:700;cursor:pointer;width:100%}
-.back{background:none;border:0;color:#666;font-size:16px;cursor:pointer;padding:12px 0}.err{color:#c00;font-weight:700;min-height:24px}</style>
+.back{background:none;border:0;color:#666;font-size:16px;cursor:pointer;padding:12px 0}.err{color:#c00;font-weight:700;min-height:24px}.bullets{list-style:none;padding:0;margin:26px 0}.bullets li{font-size:19px;line-height:1.4;color:#333;margin:14px 0}.filtro{font-size:17px;font-style:italic;color:#555;margin:22px 0}</style>
 <script src="config.js"></script></head><body><div class="bar"></div><main>
 <div class="tag">Osmar Andrade · Tráfego + IA</div><div class="prog"><i id="prog"></i></div><div id="app"></div>
 </main><script>
@@ -23,7 +23,7 @@ function send(parcial){
 }
 function render(){
   prog.style.width=(step<0?4:Math.round((step+1)/(QS.length+1)*100))+"%";
-  if(step<0){app.innerHTML="<h1>"+esc(TITLE)+"</h1><p>"+esc(INTRO)+"</p><button class=next onclick=go(0)>Começar →</button>";return;}
+  if(step<0){app.innerHTML="<h1>🚀 Tráfego pago para farmácias e drogarias</h1><ul class=bullets><li>🎨 Anúncios no Google e no Meta chamando direto para o WhatsApp</li><li>🤖 IA responde os pedidos 24h por dia, sem perder cliente fora do horário</li><li>🔁 Follow-up automático de quem pediu e não fechou</li><li>✅ Atendimento organizado, com cada pedido separado para a equipe finalizar</li></ul><p class=filtro>→ Para farmácias de bairro que querem mais pedidos pelo WhatsApp sem aumentar a equipe do balcão.</p><button class=next onclick=go(0)>QUERO MAIS PEDIDOS NA MINHA FARMÁCIA →</button>";return;}
   if(step>=QS.length){app.innerHTML="<h1>Recebido. Obrigado!</h1><p>Vou te chamar no WhatsApp para combinarmos o próximo passo.</p>";return;}
   const q=QS[step]; let h="<h1>"+esc(q.q)+"</h1>";
   if(q.type==="choice"){h+=q.opts.map(o=>"<button class='opt"+(ans[q.k]===o?" sel":"")+"' onclick=pick('"+q.k+"',this.dataset.v) data-v=\""+esc(o)+"\">"+esc(o)+"</button>").join("");}
