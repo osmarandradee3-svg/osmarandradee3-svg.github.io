@@ -1,48 +1,110 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tráfego pago para farmácias e drogarias</title><meta name="description" content="Em menos de um minuto eu entendo como a sua farmácia atende hoje.">
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111}.bar{height:10px;background:#e10600}
-main{max-width:720px;margin:0 auto;padding:34px 22px 60px}.prog{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:22px 0 34px}.prog i{display:block;height:100%;background:#e10600;width:0;transition:width .3s}
-.tag{font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e10600;font-size:13px}h1{font-size:clamp(34px,7.5vw,58px);line-height:1.02;letter-spacing:-1.5px;margin:14px 0}
-p{font-size:19px;line-height:1.45;color:#333}.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #111;border-radius:14px;padding:18px;font-size:19px;font-weight:700;margin:12px 0;cursor:pointer}.opt:hover,.opt.sel{background:#111;color:#fff}
-input{width:100%;font-size:22px;padding:18px;border:2px solid #111;border-radius:14px;margin:12px 0}.next{background:#e10600;color:#fff;border:0;border-radius:14px;padding:18px 28px;font-size:19px;font-weight:700;cursor:pointer;width:100%}
-.back{background:none;border:0;color:#666;font-size:16px;cursor:pointer;padding:12px 0}.err{color:#c00;font-weight:700;min-height:24px}.bullets{list-style:none;padding:0;margin:26px 0}.bullets li{font-size:19px;line-height:1.4;color:#333;margin:14px 0}.filtro{font-size:17px;font-style:italic;color:#555;margin:22px 0}</style>
-<script src="config.js"></script></head><body><div class="bar"></div><main>
-<div class="tag">Osmar Andrade · Tráfego + IA</div><div class="prog"><i id="prog"></i></div><div id="app"></div>
-</main><script>
-const QUIZ="farmacia", QS=[{"k": "atendimento", "q": "Hoje o atendimento da farmácia é manual ou organizado?", "type": "choice", "opts": ["Tudo manual", "Organizado, mas dá para melhorar", "Já temos automação"]}, {"k": "cidade", "q": "Qual é a cidade da farmácia?", "type": "text", "ph": "Ex.: Santos/SP"}, {"k": "pedidos_whatsapp", "q": "Como funcionam os pedidos pelo WhatsApp hoje?", "type": "choice", "opts": ["Respondemos quando dá", "Temos alguém só para isso", "Quase não recebemos pedidos pelo WhatsApp"]}, {"k": "demonstracao", "q": "Quer ver em 15 minutos como ficaria um atendimento automático para a sua farmácia?", "type": "choice", "opts": ["Quero ver", "Agora não"]}, {"k": "nome", "q": "Qual é o seu nome?", "type": "text", "ph": "Seu nome"}, {"k": "whatsapp", "q": "Qual é o seu WhatsApp?", "type": "tel", "ph": "(13) 99999-9999"}, {"k": "email", "q": "Qual é o seu e-mail?", "type": "email", "ph": "voce@empresa.com.br"}], INTRO="Em menos de um minuto eu entendo como a sua farmácia atende hoje.", TITLE="Farmácia: atendimento organizado";
-const cfg=window.NOSSO_FORMS_CONFIG||{}, params=new URLSearchParams(location.search);
+<title>Tráfego pago para farmácias e drogarias</title><meta name="description" content="Diagnóstico gratuito para farmácias de bairro: anúncios chamando para o WhatsApp e atendimento automático. Leva menos de 1 minuto.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111}
+main{max-width:720px;margin:0 auto;padding:26px 22px 60px}
+.progwrap{position:fixed;top:0;left:0;right:0;height:6px;background:#eee;z-index:10}.progwrap i{display:block;height:100%;background:#e10600;width:4%;transition:width .3s}
+.tag{font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e10600;font-size:13px;margin-top:10px}
+.badge{display:inline-block;background:#111;color:#fff;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:99px;padding:8px 14px;margin:18px 0 4px}
+h1{font-size:clamp(32px,7.5vw,56px);line-height:1.04;letter-spacing:-1.5px;margin:14px 0}
+p{font-size:19px;line-height:1.45;color:#333}.help{font-size:16px;color:#666;margin:-4px 0 8px}
+.bullets{list-style:none;padding:0;margin:26px 0}.bullets li{font-size:19px;line-height:1.4;color:#333;margin:14px 0}
+.filtro{font-size:17px;font-style:italic;color:#555;margin:22px 0}
+.micro{font-size:14px;color:#777;text-align:center;margin:14px 0 0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid #111;border-radius:14px;padding:18px;font-size:19px;font-weight:700;margin:12px 0;cursor:pointer;color:#111}
+.opt:hover,.opt.sel{background:#111;color:#fff}
+.opt .letra{flex:0 0 auto;width:34px;height:34px;border:2px solid currentColor;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px}
+input{width:100%;font-size:22px;padding:18px;border:2px solid #111;border-radius:14px;margin:12px 0}
+.next{background:#e10600;color:#fff;border:0;border-radius:14px;padding:18px 28px;font-size:19px;font-weight:700;cursor:pointer;width:100%}
+.enter{text-align:center;font-size:14px;color:#888;margin:10px 0 0}
+.back{background:none;border:0;color:#999;font-size:15px;cursor:pointer;padding:14px 0 0}
+.err{color:#c00;font-weight:700;min-height:24px}</style>
+<script src="config.js"></script></head><body>
+<div class="progwrap"><i id="prog"></i></div>
+<main><div class="tag">Osmar Andrade · Tráfego + IA</div><div id="app"></div></main>
+<script>
+const QUIZ="farmacia";
+const QS=[
+ {k:"nome",q:"Qual é o seu nome?",type:"text",ph:"Seu nome",ac:"name"},
+ {k:"whatsapp",q:"Qual é o seu WhatsApp?",type:"tel",ph:"(13) 99999-9999",help:"Para entrarmos em contato.",ac:"tel"},
+ {k:"instagram",q:"Qual é o Instagram da farmácia?",type:"text",ph:"@suafarmacia",ac:"off"},
+ {k:"email",q:"Qual é o seu e-mail?",type:"email",ph:"voce@farmacia.com.br",help:"Para enviarmos o convite da reunião.",ac:"email"},
+ {k:"anuncia",q:"Vocês já anunciam para receber pedidos?",type:"choice",opts:["Sim, eu mesmo faço","Sim, com agência ou gestor","Nunca anunciei"]},
+ {k:"atendimento",q:"Como é o atendimento de pedidos pelo WhatsApp hoje?",type:"choice",opts:["Tudo manual","Organizado, mas dá para melhorar","Já temos automação"]},
+ {k:"cidade",q:"Qual é a cidade da farmácia?",type:"text",ph:"Ex.: Santos/SP",ac:"off"},
+ {k:"disposicao",q:"Se fizer sentido para a sua farmácia, você estaria disposto a investir numa estrutura de anúncios + atendimento automático no WhatsApp?",type:"choice",opts:["Sim, estou disposto a investir","Não, no momento não consigo investir"]},
+ {k:"horario",q:"Qual horário fica melhor para uma conversa de 15 minutos?",type:"choice",opts:["Hoje ainda","Amanhã de manhã","Amanhã à tarde"]}
+];
+const cfg=window.NOSSO_FORMS_CONFIG||{},params=new URLSearchParams(location.search);
 const utm={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>utm[k]=params.get(k)||"");
-let step=-1; const ans={}; let sentPartial=false;
+let step=-1,finalKind="";const ans={};let sentPartial=false,sentFinal=false;
 if(cfg.META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",cfg.META_PIXEL_ID);fbq("track","PageView");}
-const app=document.getElementById("app"), prog=document.getElementById("prog");
+const app=document.getElementById("app"),prog=document.getElementById("prog");
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function send(parcial){
-  const payload={quiz:QUIZ,nome:ans.nome||"",whatsapp:ans.whatsapp||"",email:ans.email||"",cidade:ans.cidade||"",respostas:ans,...utm,status:"novo",parcial:parcial,origem:location.href};
+  const payload={quiz:QUIZ,nome:ans.nome||"",whatsapp:ans.whatsapp||"",email:ans.email||"",cidade:ans.cidade||"",instagram:ans.instagram||"",horario:ans.horario||"",respostas:ans,...utm,status:"novo",parcial:parcial,origem:location.href};
   if(!cfg.ENDPOINT_LEADS){console.warn("ENDPOINT_LEADS não configurado",payload);return Promise.resolve(false);}
   return fetch(cfg.ENDPOINT_LEADS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).then(()=>true).catch(()=>false);
 }
+function finish(kind){
+  finalKind=kind;step=QS.length;
+  if(!sentFinal){sentFinal=true;send(false).then(()=>{if(cfg.META_PIXEL_ID&&window.fbq)fbq("track","Lead");});}
+  render();
+}
 function render(){
-  prog.style.width=(step<0?4:Math.round((step+1)/(QS.length+1)*100))+"%";
-  if(step<0){app.innerHTML="<h1>🚀 Tráfego pago para farmácias e drogarias</h1><ul class=bullets><li>🎨 Anúncios no Google e no Meta chamando direto para o WhatsApp</li><li>🤖 IA responde os pedidos 24h por dia, sem perder cliente fora do horário</li><li>🔁 Follow-up automático de quem pediu e não fechou</li><li>✅ Atendimento organizado, com cada pedido separado para a equipe finalizar</li></ul><p class=filtro>→ Para farmácias de bairro que querem mais pedidos pelo WhatsApp sem aumentar a equipe do balcão.</p><button class=next onclick=go(0)>QUERO MAIS PEDIDOS NA MINHA FARMÁCIA →</button>";return;}
-  if(step>=QS.length){app.innerHTML="<h1>Recebido. Obrigado!</h1><p>Vou te chamar no WhatsApp para combinarmos o próximo passo.</p>";return;}
-  const q=QS[step]; let h="<h1>"+esc(q.q)+"</h1>";
-  if(q.type==="choice"){h+=q.opts.map(o=>"<button class='opt"+(ans[q.k]===o?" sel":"")+"' onclick=pick('"+q.k+"',this.dataset.v) data-v=\""+esc(o)+"\">"+esc(o)+"</button>").join("");}
-  else{h+="<input id=inp type="+q.type+" placeholder=\""+esc(q.ph||"")+"\" value=\""+esc(ans[q.k]||"")+"\" autocomplete="+(q.k==="email"?"email":q.k==="whatsapp"?"tel":"name")+"><div class=err id=err></div><button class=next onclick=next()>Continuar →</button>";}
+  prog.style.width=(step<0?4:step>=QS.length?100:Math.round((step+1)/(QS.length+1)*100))+"%";
+  if(step<0){
+    app.innerHTML="<span class=badge>Diagnóstico gratuito para farmácias de bairro</span>"
+    +"<h1>🚀 Tráfego pago para farmácias e drogarias</h1>"
+    +"<ul class=bullets>"
+    +"<li>🎨 Anúncios no Google e no Meta chamando direto para o WhatsApp</li>"
+    +"<li>🤖 IA responde os pedidos 24h por dia, sem perder cliente fora do horário</li>"
+    +"<li>🔁 Follow-up automático de quem pediu e não fechou</li>"
+    +"<li>✅ Atendimento organizado, com cada pedido separado para a equipe finalizar</li>"
+    +"</ul>"
+    +"<p class=filtro>→ Para farmácias de bairro que querem mais pedidos pelo WhatsApp sem aumentar a equipe do balcão.</p>"
+    +"<button class=next onclick=go(0)>QUERO MAIS PEDIDOS NA MINHA FARMÁCIA →</button>"
+    +"<p class=micro>Leva menos de 1 minuto.</p>";
+    return;
+  }
+  if(step>=QS.length){
+    if(finalKind==="generica"){
+      app.innerHTML="<h1>Obrigado pelo interesse!</h1><p>Vamos analisar suas respostas e, se fizer sentido, entraremos em contato.</p>";
+    }else{
+      app.innerHTML="<h1>Recebido. Obrigado!</h1><p>Vou te chamar no WhatsApp para combinarmos o próximo passo.</p>";
+    }
+    return;
+  }
+  const q=QS[step];let h="<h1>"+esc(q.q)+"</h1>";
+  if(q.help)h+="<p class=help>"+esc(q.help)+"</p>";
+  if(q.type==="choice"){
+    h+=q.opts.map((o,i)=>"<button class='opt"+(ans[q.k]===o?" sel":"")+"' onclick=pick('"+q.k+"',this.dataset.v) data-v=\""+esc(o)+"\"><span class=letra>"+"ABC"[i]+"</span><span>"+esc(o)+"</span></button>").join("");
+  }else{
+    h+="<input id=inp type="+q.type+" placeholder=\""+esc(q.ph||"")+"\" value=\""+esc(ans[q.k]||"")+"\" autocomplete="+q.ac+">"
+      +"<div class=err id=err></div><button class=next onclick=next()>Continuar →</button>"
+      +"<p class=enter>pressione <strong>Enter</strong> ↵</p>";
+  }
   if(step>0)h+="<button class=back onclick=go("+(step-1)+")>← Voltar</button>";
-  app.innerHTML=h; const i=document.getElementById("inp"); if(i){i.focus();i.onkeydown=e=>{if(e.key==="Enter")next();};}
+  app.innerHTML=h;
+  const i=document.getElementById("inp");
+  if(i){i.focus();i.onkeydown=e=>{if(e.key==="Enter")next();};}
 }
 window.go=n=>{step=n;render();};
-window.pick=(k,v)=>{ans[k]=v;step++;render();};
+window.pick=(k,v)=>{
+  ans[k]=v;
+  if(k==="disposicao"&&v.indexOf("Não")===0){finish("generica");return;}
+  if(k==="horario"){finish("recebido");return;}
+  step++;render();
+};
 window.next=()=>{
-  const q=QS[step], v=document.getElementById("inp").value.trim(), err=document.getElementById("err");
+  const q=QS[step],inp=document.getElementById("inp"),err=document.getElementById("err");
+  let v=inp.value.trim();
   if(!v){err.textContent="Preencha para continuar.";return;}
   if(q.type==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){err.textContent="Confira o e-mail.";return;}
   if(q.type==="tel"&&v.replace(/\D/g,"").length<10){err.textContent="Confira o WhatsApp com DDD.";return;}
+  if(q.k==="instagram"){v=v.replace(/\s+/g,"");if(v[0]!=="@")v="@"+v;if(v.length<2){err.textContent="Confira o Instagram da farmácia.";return;}}
   ans[q.k]=v;
   if(ans.nome&&ans.whatsapp&&!sentPartial){sentPartial=true;send(true);}
-  step++;
-  if(step>=QS.length){send(false).then(()=>{if(cfg.META_PIXEL_ID&&window.fbq)fbq("track","Lead");});}
-  render();
+  step++;render();
 };
 render();
 </script></body></html>
